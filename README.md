@@ -208,3 +208,16 @@ a valid use of Prince XML - see https://www.princexml.com/purchase/license_faq/)
     env PRINCEXML_I_HAVE_A_LICENSE=1 ./build-examples.sh
 
 This will process the indexed documents in the `examples` directory to generate the different forms of output in the `test-output` directory.
+
+## Place in the RISC OS source tree
+
+Structured XML stores the interfaces and command entries. The tooling turns
+that source into reference documentation that readers can browse.
+
+```mermaid
+flowchart LR
+    client["PRM XML documents"] -->|are processed by| component["PRMinXML"]
+    component -->|produces| output["RISC OS reference documentation"]
+```
+
+See the [BuildUtils overview](https://gitlab.gerph.org/riscos/riscos/-/tree/master/Sources/BuildUtils) for the wider component relationships.
